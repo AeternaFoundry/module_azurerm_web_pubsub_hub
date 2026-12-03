@@ -41,6 +41,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.web_pubsub_hubs : (
+        can(regex("^[A-Za-z][A-Za-z0-9_`,.\\[\\]]{0,127}$", v.name))
+      )
+    ])
+    error_message = "The web pubsub hub name can contain only letters, numbers and special characters including `,` , `_` , `.` , `[` ,` . The first character must be a letter. The value must be between 1 and 128 characters long."
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.web_pubsub_hubs : (
         v.event_handler == null || alltrue([for item in v.event_handler : (length(item.url_template) > 0)])
       )
     ])
@@ -78,6 +86,22 @@ EOT
     ])
     error_message = "must be one of: connected, disconnected"
   }
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.web_pubsub_hubs : (
+        v.event_listener == null || alltrue([for item in v.event_listener : (can(regex("^[a-zA-Z][-a-zA-Z0-9]{4,48}[a-zA-Z0-9]$", item.eventhub_namespace_name)))])
+      )
+    ])
+    error_message = "The namespace name can contain only letters, numbers and hyphens. The namespace must start with a letter, and it must end with a letter or number and be between 6 and 50 characters long."
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.web_pubsub_hubs : (
+        v.event_listener == null || alltrue([for item in v.event_listener : (can(regex("^[a-zA-Z0-9]([-._a-zA-Z0-9]{0,254}[a-zA-Z0-9])?$", item.eventhub_name)))])
+      )
+    ])
+    error_message = "The event hub name can contain only letters, numbers, periods (.), hyphens (-),and underscores (_), up to 256 characters, and it must begin and end with a letter or number."
+  }
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
