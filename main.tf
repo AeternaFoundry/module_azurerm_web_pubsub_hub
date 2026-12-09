@@ -29,5 +29,15 @@ resource "azurerm_web_pubsub_hub" "web_pubsub_hubs" {
       user_event_name_filter   = event_listener.value.user_event_name_filter
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

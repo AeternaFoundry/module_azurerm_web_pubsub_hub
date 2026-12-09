@@ -17,6 +17,11 @@ Optional:
         - eventhub_namespace_name (required)
         - system_event_name_filter (optional)
         - user_event_name_filter (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -37,6 +42,12 @@ EOT
       system_event_name_filter = optional(list(string))
       user_event_name_filter   = optional(list(string))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
