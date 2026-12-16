@@ -79,7 +79,7 @@ EOT
         v.event_handler == null || alltrue([for item in v.event_handler : (item.system_events == null || (alltrue([for x in item.system_events : contains(["connect", "connected", "disconnected"], x)])))])
       )
     ])
-    error_message = "must be one of: connect, connected, disconnected"
+    error_message = "must be one of: \"connect\", \"connected\", \"disconnected\""
   }
   validation {
     condition = alltrue([
@@ -95,7 +95,7 @@ EOT
         v.event_listener == null || alltrue([for item in v.event_listener : (item.system_event_name_filter == null || (alltrue([for x in item.system_event_name_filter : contains(["connected", "disconnected"], x)])))])
       )
     ])
-    error_message = "must be one of: connected, disconnected"
+    error_message = "must be one of: \"connected\", \"disconnected\""
   }
   validation {
     condition = alltrue([
